@@ -1,0 +1,40 @@
+dados = []
+totpessoas = 0
+pesados = []
+leves = []
+pessoas = []
+pesadao = []
+levao = []
+c = ""
+
+
+while c != "N":
+    print('SAUDAÇÕES, DIGA ABAIXO: \n 1- O NOME DA PESSOA\n 2-O PESO DA PESSOA')
+    dados.append(str(input("")))
+    dados.append(int(input("")))
+    if dados[1] >= 80:
+        pesados.append(dados[0])
+        pesados.append(dados[1])
+        pesadao.append(pesados[:])
+        pesados.clear()
+    if dados[1] < 80:
+        leves.append(dados[0])
+        leves.append(dados[1])
+        levao.append(leves[:])
+        leves.clear()
+    pessoas.append(dados[:])
+    dados.clear()
+    c = str(input("QUER CONTINUAR?"))
+
+print('='*80)
+print("O TOTAL DE PESSOAS FOI")
+for c in pessoas:
+    print(f"{c[0]} com o peso {c[1]}KG")
+print('='*80)
+print("AS PESSOAS MAIS LEVES FORAM")
+for S in levao:
+    print(f"{S[0]} com o peso {S[1]}")
+print('='*80)
+print("AS PESSOAS MAIS PESADAS FORAM")
+for p in pesadao:
+    print(f"{p[0]} com o peso {p[1]}")
